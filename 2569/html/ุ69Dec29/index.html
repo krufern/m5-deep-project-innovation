@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff7ed">
+<title>DEEP Mini Challenge | ม.5/4</title>
+<style>
+:root{
+  --ink:#24324a;--muted:#66758b;--orange:#f28b36;--orange2:#ffb15d;
+  --blue:#4e82d9;--teal:#26a69a;--purple:#8a6bd6;--pink:#ec79a6;
+  --paper:#ffffff;--line:#e7edf5;--soft:#f5f8fc;--green:#2c9b70;
+  --shadow:0 16px 42px rgba(42,64,98,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:Tahoma,"Noto Sans Thai",sans-serif;
+  background:
+    radial-gradient(circle at 8% 4%,rgba(255,177,93,.22),transparent 25rem),
+    radial-gradient(circle at 95% 22%,rgba(78,130,217,.13),transparent 24rem),
+    linear-gradient(180deg,#fffaf4 0%,#f5f8ff 55%,#f8fbff 100%);
+  min-height:100vh;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.shell{width:min(960px,calc(100% - 28px));margin:22px auto 48px}
+.hero{
+  position:relative;overflow:hidden;border-radius:28px;padding:28px 28px 26px;
+  background:linear-gradient(120deg,#fff 0%,#fff8ef 52%,#f1f6ff 100%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow);
+}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:190px;height:190px;background:rgba(242,139,54,.11);right:-54px;top:-82px}
+.hero:after{width:120px;height:120px;background:rgba(78,130,217,.10);right:92px;bottom:-76px}
+.brandline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#9a5a20;font-size:13px;font-weight:700;letter-spacing:.3px}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(242,139,54,.13)}
+.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.16;margin:15px 0 8px;letter-spacing:-.6px}
+.hero h1 span{color:#e47a24}
+.subtitle{font-size:16px;line-height:1.65;color:#52637c;margin:0;max-width:690px}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;background:#fff;border:1px solid #f0e3d6;color:#7c5a3b}
+.pill.blue{background:#f0f5ff;border-color:#dce8ff;color:#456eb6}
+.pill.green{background:#effaf5;border-color:#d5f0e3;color:#25845f}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;margin-top:18px;box-shadow:0 8px 26px rgba(42,64,98,.055)}
+.panel h2{font-size:21px;margin:0 0 7px}
+.lead{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:14px;font-weight:700;color:#35455f}
+.required{color:#df6b43}
+input,select,textarea{
+  width:100%;border:1.5px solid #dce4ef;border-radius:13px;padding:12px 13px;
+  background:#fbfcfe;color:var(--ink);outline:none;transition:.18s;
+}
+input:focus,select:focus,textarea:focus{border-color:#78a2e7;box-shadow:0 0 0 3px rgba(78,130,217,.12);background:#fff}
+textarea{min-height:94px;resize:vertical;line-height:1.6}
+.hint{font-size:12px;line-height:1.55;color:#77859a}
+.group-hint{margin-top:11px;padding:12px 14px;border-radius:14px;background:#f1f6ff;border:1px solid #e0eaff;color:#4b638b;font-size:13px;line-height:1.6;display:none}
+.notice{border-radius:14px;padding:12px 14px;background:#fff8ed;border:1px solid #ffe6c8;color:#865b2c;font-size:13px;line-height:1.6;margin:15px 0}
+.notice.test{background:#fff1f2;border-color:#ffd3dc;color:#a23e58}
+.btn{
+  border:0;border-radius:14px;padding:12px 18px;font-weight:700;transition:transform .15s,box-shadow .15s,opacity .15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{color:white;background:linear-gradient(110deg,#ef8732,#f6a34e);box-shadow:0 8px 18px rgba(231,130,45,.22)}
+.btn.secondary{background:#eef4ff;color:#4269a9;border:1px solid #dce7fb}
+.btn.ghost{background:#f6f8fb;color:#53647b;border:1px solid #e5ebf3}
+.btn.green{background:#eaf8f1;color:#237c59;border:1px solid #d1efdf}
+.btn.purple{background:#f2efff;color:#6c54b5;border:1px solid #e2dcff}
+.btn.small{padding:9px 12px;font-size:13px;border-radius:11px}
+.btn.wide{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 2px 10px}
+.topline strong{font-size:14px}
+.progress-track{height:9px;background:#e9eef6;border-radius:999px;overflow:hidden;flex:1;min-width:130px}
+.progress-fill{height:100%;width:25%;border-radius:999px;background:linear-gradient(90deg,var(--orange),#ffc16f);transition:width .25s}
+.stepnav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stepnav button{border:1px solid #e4eaf2;background:#fff;color:#6b7890;border-radius:13px;padding:10px 6px;font-size:12px;font-weight:700;line-height:1.4}
+.stepnav button.active{background:#fff5e9;border-color:#f4c58e;color:#a95d1e;box-shadow:0 4px 12px rgba(242,139,54,.10)}
+.stepnav button.done{background:#eff9f4;border-color:#d4efdf;color:#26845f}
+.stepnav .num{display:block;font-size:16px;margin-bottom:2px}
+.step-page{display:none}
+.step-page.active{display:block}
+.step-title{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px}
+.step-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#fff1df;font-size:23px;flex:none}
+.step-page:nth-of-type(2) .step-icon{background:#edf4ff}
+.step-page:nth-of-type(3) .step-icon{background:#f0edff}
+.step-page:nth-of-type(4) .step-icon{background:#eaf8f3}
+.step-title h2{margin:0 0 4px;font-size:21px}
+.step-title p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.example{margin-top:16px;padding:14px 15px;background:#f8fafc;border:1px dashed #d8e2ef;border-radius:15px;font-size:13px;line-height:1.7;color:#596a82}
+.example strong{color:#405777}
+.ai-rules{margin-top:15px;padding:15px;border-radius:16px;background:linear-gradient(120deg,#f6f2ff,#f2f7ff);border:1px solid #e6defe}
+.ai-rules h3{font-size:14px;margin:0 0 8px;color:#62529c}
+.ai-rules ol{margin:0;padding-left:21px;color:#5d6381;font-size:12px;line-height:1.8}
+.photo-box{border:1.5px dashed #cbd7e7;border-radius:15px;padding:15px;background:#fafcff}
+.photo-preview{display:none;max-width:100%;max-height:230px;object-fit:contain;border-radius:12px;margin-top:12px}
+.result-wrap{display:none}
+.result-wrap.active{display:block}
+.result-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.result-head h2{margin:0 0 6px;font-size:24px}
+.test-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#ffe8ec;color:#a6324e;font-size:12px;font-weight:900;letter-spacing:.8px;border:1px solid #ffcbd6}
+.real-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#eaf8f1;color:#237c59;font-size:12px;font-weight:800;border:1px solid #d1efdf}
+.summary-card{border:1px solid #e1e9f3;background:linear-gradient(140deg,#fff 0%,#fbfdff 100%);border-radius:18px;padding:18px;margin-top:16px}
+.summary-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.summary-card h3{font-size:16px;margin:0 0 12px}
+.summary-line{padding:10px 0;border-top:1px solid #edf1f6;font-size:13px;line-height:1.65}
+.summary-line strong{display:block;color:#60728e;font-size:11px;letter-spacing:.3px;margin-bottom:3px}
+.submit-note{margin-top:15px;padding:14px;border-radius:14px;background:#eff6ff;border:1px solid #dbe8ff;color:#46658f;font-size:13px;line-height:1.7}
+.test-note{margin-top:15px;padding:14px;border-radius:14px;background:#fff2f4;border:1px solid #ffd9e0;color:#9a4057;font-size:13px;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#24324a;color:white;border-radius:999px;padding:11px 17px;font-size:13px;box-shadow:0 8px 24px #17243b33;transition:.2s;z-index:10;max-width:calc(100% - 30px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:#8592a5;font-size:11px;line-height:1.7;margin:22px 10px 0}
+.hidden{display:none!important}
+@media(max-width:640px){
+ .shell{width:min(100% - 18px,960px);margin:10px auto 30px}
+ .hero{padding:22px 18px;border-radius:22px}
+ .panel{padding:18px 15px;border-radius:18px}
+ .grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .stepnav{gap:5px}
+ .stepnav button{font-size:10px;padding:9px 3px}
+ .stepnav .num{font-size:14px}
+ .actions .btn{flex:1 1 100%}
+ .topline{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="brandline"><span class="brand-dot"></span> PRE-ENGINEERING • PROJECT & INNOVATION</div>
+    <h1>DEEP MINI <span>CHALLENGE</span></h1>
+    <p class="subtitle">ภารกิจส่งท้ายปี: เลือก 1 จุดที่อยากพัฒนา แล้วเปลี่ยนข้อเสนอแนะให้เป็นก้าวต่อไปของนวัตกร ✨</p>
+    <div class="hero-meta">
+      <span class="pill">📅 29–30 ธันวาคม 2569</span>
+      <span class="pill blue">ม.5/4 • โครงงานและนวัตกรรม</span>
+      <span class="pill green">⏱ ใช้เวลาประมาณ 10–15 นาที</span>
+    </div>
+  </header>
+
+  <section class="panel" id="profilePanel">
+    <h2>👋 พร้อมเริ่มภารกิจหรือยัง?</h2>
+    <p class="lead">กรอกข้อมูลให้ครบก่อนนะ เลือกกลุ่มโครงงานของตัวเองด้วย เพื่อให้ภารกิจเชื่อมโยงกับงานที่กำลังพัฒนาอยู่</p>
+    <form id="profileForm" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="firstName">ชื่อ <span class="required">*</span></label>
+          <input id="firstName" name="firstName" autocomplete="given-name" required maxlength="50" placeholder="ชื่อจริง">
+        </div>
+        <div class="field">
+          <label for="lastName">นามสกุล <span class="required">*</span></label>
+          <input id="lastName" name="lastName" autocomplete="family-name" required maxlength="60" placeholder="นามสกุล">
+        </div>
+        <div class="field">
+          <label for="nickname">ชื่อเล่น <span class="required">*</span></label>
+          <input id="nickname" name="nickname" required maxlength="30" placeholder="ชื่อเล่นที่เพื่อนเรียก">
+        </div>
+        <div class="field">
+          <label for="number">เลขที่ <span class="required">*</span></label>
+          <input id="number" name="number" type="number" min="1" max="44" required inputmode="numeric" placeholder="1–44">
+          <span class="hint">เลขที่ 44 สงวนไว้สำหรับ Teacher Test Mode</span>
+        </div>
+        <div class="field full">
+          <label for="group">กลุ่มโครงงาน <span class="required">*</span></label>
+          <select id="group" name="group" required>
+            <option value="" selected disabled>เลือกกลุ่มของตนเอง</option>
+            <option value="1">กลุ่ม 1 — แผงโซลาร์ติดตามแสงอาทิตย์</option>
+            <option value="2">กลุ่ม 2 — หุ่นยนต์เรือเก็บขยะบนผิวน้ำอัตโนมัติ</option>
+            <option value="3">กลุ่ม 3 — เตาอบถุงเท้า</option>
+            <option value="4">กลุ่ม 4 — Albert Newton Success with yourself</option>
+            <option value="5">กลุ่ม 5 — SomnaEyes</option>
+            <option value="6">กลุ่ม 6 — ดินดี ผักดี</option>
+            <option value="7">กลุ่ม 7 — K2T Careers / สถานีชาร์จพลังงานแสงอาทิตย์</option>
+            <option value="8">กลุ่ม 8 — Eco Buddy</option>
+            <option value="9">กลุ่ม 9 — เว็บแจ้งเตือนตารางเรียน</option>
+            <option value="10">กลุ่ม 10 — ตำรวจมลพิษ</option>
+            <option value="11">กลุ่ม 11 — Hand 2 Text AI</option>
+            <option value="12">กลุ่ม 12 — Calm Pen Cap</option>
+            <option value="13">กลุ่ม 13 — Brand New Day</option>
+            <option value="14">กลุ่ม 14 — กับดักไฟโซลาร์เซลล์</option>
+            <option value="15">กลุ่ม 15 — Recast</option>
+          </select>
+          <div class="group-hint" id="groupHint"></div><span class="hint">ต้องเลือกกลุ่มให้ตรงกับโครงงานของตนเองก่อนกดเริ่มภารกิจ</span>
+        </div>
+      </div>
+      <div class="notice" id="modeNotice">🧡 กิจกรรมนี้ไม่ใช่การแข่งขัน ไม่มีคำตอบตายตัว เลือกพัฒนาจากสิ่งที่กลุ่มกำลังทำอยู่ได้เลย</div>
+      <div class="actions">
+        <button class="btn primary wide" type="button" id="startBtn">เริ่มภารกิจ DEEP 🚀</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="gamePanel" class="hidden">
+    <div class="topline">
+      <strong id="progressLabel">ภารกิจ 1 จาก 4 • Discover</strong>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <nav class="stepnav" aria-label="ขั้นตอน DEEP">
+      <button type="button" class="active" data-goto="0"><span class="num">🔎</span>Discover</button>
+      <button type="button" data-goto="1"><span class="num">💬</span>Engage</button>
+      <button type="button" data-goto="2"><span class="num">🛠️</span>Engineer</button>
+      <button type="button" data-goto="3"><span class="num">🎤</span>Present & Reflect</button>
+    </nav>
+
+    <section class="panel step-page active" id="step0">
+      <div class="step-title">
+        <div class="step-icon">🔎</div>
+        <div><h2>DISCOVER — ค้นพบ 1 จุด</h2><p>มองหาหลักฐานหรือข้อเสนอแนะที่ทำให้โครงงานของเราพัฒนาขึ้นได้ ไม่ต้องเริ่มใหม่ทั้งหมด</p></div>
+      </div>
+      <div class="field">
+        <label for="evidenceType">สิ่งที่นำมาเป็นจุดเริ่มต้น <span class="required">*</span></label>
+        <select id="evidenceType" required>
+          <option value="" selected disabled>เลือก 1 ข้อ</option>
+          <option>ข้อเสนอแนะจากเพื่อนหรือครู</option>
+          <option>ผลจากการทดลองหรือต้นแบบ</option>
+          <option>ปัญหาที่พบระหว่างทำงาน</option>
+          <option>ความต้องการของผู้ใช้</option>
+          <option>ข้อมูลหรือหลักฐานที่ค้นพบ</option>
+          <option>แนวคิดที่อยากต่อยอด</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="evidence">เล่าให้ฟังสั้น ๆ ว่า “พบอะไร” <span class="required">*</span></label>
+        <textarea id="evidence" required maxlength="240" placeholder="เช่น มีข้อเสนอแนะว่าค่าที่วัดได้อาจแตกต่างกันตามชนิดของดิน..."></textarea>
+        <span class="hint">เขียน 1–3 ประโยคก็พอ เน้นสิ่งที่เกิดขึ้นจริงหรือสิ่งที่สงสัย</span>
+      </div>
+      <div class="example"><strong>ตัวอย่างจาก Padlet:</strong> กลุ่มดินดี ผักดี ได้รับข้อเสนอแนะให้ตรวจสอบค่ามาตรฐานของดินแต่ละชนิด จึงเลือกประเด็น “ความแม่นยำของค่าที่วัดได้” มาพัฒนาต่อ</div>
+      <div class="actions"><button class="btn primary wide next" type="button">ต่อไป: Engage →</button></div>
+    </section>
+
+    <section class="panel step-page" id="step1">
+      <div class="step-title">
+        <div class="step-icon">💬</div>
+        <div><h2>ENGAGE — เข้าใจปัญหาและผู้ใช้</h2><p>คิดให้ชัดว่าเรื่องนี้สำคัญกับใคร และเรามีข้อมูลอะไรแล้วบ้าง</p></div>
+      </div>
+      <div class="field">
+        <label for="beneficiary">ประเด็นนี้เกี่ยวข้องกับใครหรือใครได้รับผล? <span class="required">*</span></label>
+        <input id="beneficiary" required maxlength="120" placeholder="เช่น ผู้ใช้เครื่องมือ เกษตรกร นักเรียน หรือสมาชิกในกลุ่ม">
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="whyImportant">ทำไมจุดนี้จึงสำคัญ? <span class="required">*</span></label>
+        <textarea id="whyImportant" required maxlength="220" placeholder="ถ้าไม่แก้ไข จะส่งผลต่อการใช้งานหรือคุณภาพของโครงงานอย่างไร?"></textarea>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="knownUnknown">ตอนนี้ “รู้อะไรแล้ว” และ “ยังไม่รู้อะไร”? <span class="required">*</span></label>
+        <textarea id="knownUnknown" required maxlength="240" placeholder="รู้แล้ว: ... / ยังไม่รู้: ..."></textarea>
+      </div>
+      <div class="example"><strong>ตัวอย่าง:</strong> รู้แล้วว่าต้นแบบสามารถอ่านค่า pH และความชื้นได้ แต่ยังไม่รู้ว่าค่าที่อ่านได้เชื่อถือได้เท่ากันในดินต่างชนิดหรือไม่</div>
+      <div class="actions">
+        <button class="btn ghost back" type="button">← ย้อนกลับ</button>
+        <button class="btn primary next" type="button">ต่อไป: Engineer →</button>
+      </div>
+    </section>
+
+    <section class="panel step-page" id="step2">
+      <div class="step-title">
+        <div class="step-icon">🛠️</div>
+        <div><h2>ENGINEER — ออกแบบก้าวต่อไป</h2><p>เลือกการลงมือทำที่เล็ก ชัดเจน และตรวจสอบได้ ไม่จำเป็นต้องทำให้เสร็จในวันนี้</p></div>
+      </div>
+      <div class="field">
+        <label for="nextAction">กลุ่มของเราควรทำอะไรต่อ? <span class="required">*</span></label>
+        <select id="nextAction" required>
+          <option value="" selected disabled>เลือกแนวทาง 1 ข้อ</option>
+          <option>ทดลองต้นแบบหรืออุปกรณ์</option>
+          <option>ปรับแบบหรือโครงสร้างชิ้นงาน</option>
+          <option>ตรวจสอบวงจรหรือแก้ไขโค้ด</option>
+          <option>ทดลองใช้งานกับผู้ใช้</option>
+          <option>คำนวณต้นทุนและความคุ้มค่า</option>
+          <option>ตรวจสอบความปลอดภัยหรือความเป็นส่วนตัว</option>
+          <option>ค้นข้อมูลและเปรียบเทียบหลักฐาน</option>
+          <option>ปรับปรุงการออกแบบให้ใช้งานง่ายขึ้น</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="plan">เขียนแผนทดลองหรือแผนพัฒนา 1–2 ประโยค <span class="required">*</span></label>
+        <textarea id="plan" required maxlength="240" placeholder="เราจะ... โดย..."></textarea>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="success">เราจะรู้ได้อย่างไรว่าดีขึ้น? <span class="required">*</span></label>
+        <input id="success" required maxlength="180" placeholder="เช่น ค่าที่วัดได้สม่ำเสมอขึ้น / ผู้ใช้ทำตามขั้นตอนได้">
+      </div>
+      <div class="ai-rules">
+        <h3>🤖 THINK before AI — ใช้ AI เป็นผู้ช่วยคิด</h3>
+        <ol>
+          <li>คิดและเขียนความเห็นของตนเองก่อนใช้ AI</li>
+          <li>ให้ AI ช่วยตั้งคำถามหรือเสนอทางเลือก ไม่ใช่ทำงานแทน</li>
+          <li>ตรวจสอบคำตอบกับหลักฐานและข้อมูลที่เชื่อถือได้</li>
+          <li>ตัดสินใจเอง และเรียบเรียงคำตอบด้วยภาษาของตนเอง</li>
+        </ol>
+        <div class="actions">
+          <button class="btn purple small" type="button" id="aiPromptBtn">คัดลอก Prompt ไปถาม AI ✨</button>
+          <span class="hint" id="aiPromptStatus">ปุ่มนี้จะเตรียมคำถามจากข้อมูลที่นักเรียนกรอก</span>
+        </div>
+      </div>
+      <div class="example"><strong>ตัวอย่าง:</strong> ทดลองวัดดินต่างชนิดและเปรียบเทียบกับวิธีอ้างอิง จากนั้นบันทึกผลเพื่อดูว่าค่าที่อ่านได้สม่ำเสมอหรือไม่</div>
+      <div class="actions">
+        <button class="btn ghost back" type="button">← ย้อนกลับ</button>
+        <button class="btn primary next" type="button">ต่อไป: Present & Reflect →</button>
+      </div>
+    </section>
+
+    <section class="panel step-page" id="step3">
+      <div class="step-title">
+        <div class="step-icon">🎤</div>
+        <div><h2>PRESENT & REFLECT — นำเสนอและสะท้อนคิด</h2><p>เตรียมคำพูดสั้น ๆ สำหรับเล่าให้เพื่อนฟังว่าเราจะพัฒนาอะไร และเรียนรู้อะไรจากภารกิจนี้</p></div>
+      </div>
+      <div class="field">
+        <label for="presentation">บทนำเสนอ 20–30 วินาที <span class="required">*</span></label>
+        <textarea id="presentation" required maxlength="420"></textarea>
+        <span class="hint">ระบบร่างจากคำตอบก่อนหน้าให้ แก้ไขเป็นภาษาของตัวเองได้เลย</span>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="reflection">สิ่งที่ฉันได้เรียนรู้ หรือก้าวเล็ก ๆ ที่อยากทำต่อ <span class="required">*</span></label>
+        <textarea id="reflection" required maxlength="220" placeholder="วันนี้ฉันได้เรียนรู้ว่า... และสิ่งที่อยากทำต่อคือ..."></textarea>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label>ภาพประกอบหลักฐานการเรียนรู้ <span class="required">*</span></label>
+        <div class="photo-box">
+          <input id="photoInput" type="file" accept="image/*" capture="environment" required>
+          <p class="hint" style="margin:8px 0 0">จำเป็นต้องแนบภาพ 1 ภาพ: ภาพชิ้นงาน ภาพวาด ภาพหน้าจอ หรือภาพขณะทำกิจกรรม ไม่จำเป็นต้องเปิดเผยใบหน้า</p>
+          <img id="photoPreview" class="photo-preview" alt="ภาพประกอบที่เลือก">
+        </div>
+      </div>
+      <div class="example"><strong>จำไว้นะ:</strong> ไม่จำเป็นต้องสร้างชิ้นงานใหม่ใน 15 นาที ภารกิจนี้ต้องการเพียงความคิดที่ชัดเจนและก้าวต่อไปที่ทำได้จริง</div>
+      <div class="actions">
+        <button class="btn ghost back" type="button">← ย้อนกลับ</button>
+        <button class="btn primary" type="button" id="finishBtn">สรุปภารกิจของฉัน 🎉</button>
+      </div>
+    </section>
+  </section>
+
+  <section class="panel result-wrap" id="resultPanel">
+    <div class="result-head">
+      <div><h2>🎉 ภารกิจสำเร็จแล้ว!</h2><p class="lead" id="resultLead" style="margin:0"></p></div>
+      <span id="resultBadge" class="real-badge">STUDENT WORK</span>
+    </div>
+    <div class="summary-card" id="summaryCard">
+      <div class="summary-title-row">
+        <h3>สรุปผลงาน DEEP MINI CHALLENGE</h3>
+        <span id="summaryModeBadge" class="test-badge hidden">TEST</span>
+      </div>
+      <div id="summaryDetails"></div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" type="button" id="copyBtn">คัดลอกคำตอบ</button>
+      <button class="btn green" type="button" id="downloadBtn">ดาวน์โหลดบัตรผลงาน PNG</button>
+    </div>
+    <div id="studentSubmit" class="submit-note">
+      <strong>📮 ขั้นตอนส่งงานจริง</strong><br>
+      1) คัดลอกคำตอบและดาวน์โหลดบัตรผลงาน PNG<br>
+      2) กดเปิด Padlet แล้วเลือกชั้นวางของกลุ่มตนเอง<br>
+      3) สร้างโพสต์ใหม่ วางข้อความ และแนบภาพบัตรผลงาน (หรือภาพหลักฐานของตนเอง)<br>
+      <div class="actions"><button class="btn primary wide" type="button" id="openPadletBtn">เปิด Padlet เพื่อส่งงาน ↗</button></div>
+      <p class="hint" style="margin:10px 0 0">การทำกิจกรรมในเกมยังไม่ถือว่าส่งงาน ต้องโพสต์ใน Padlet จึงจะส่งถึงครู</p>
+    </div>
+    <div id="teacherTest" class="test-note hidden">
+      <strong>🧪 TEACHER TEST MODE</strong><br>
+      ผลนี้เป็นข้อมูลทดลอง แยกจากผลงานนักเรียนจริง และจะไม่เปิด Padlet สำหรับส่งงานนักเรียน<br>
+      <p style="margin:10px 0 4px">จำนวนครั้งที่ทดลองในอุปกรณ์นี้: <strong id="testCount">0</strong> ครั้ง</p>
+      <div class="actions">
+        <button class="btn purple" type="button" id="saveTestBtn">บันทึกผลทดลอง TEST</button>
+        <button class="btn secondary" type="button" id="exportTestBtn">ดาวน์โหลดข้อมูลทดลอง JSON</button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">ทดลองและบันทึกซ้ำได้ ไม่ล็อกจำนวนครั้ง ข้อมูลทดลองเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+    </div>
+    <div class="actions">
+      <button class="btn ghost wide" type="button" id="restartBtn">เริ่มภารกิจใหม่อีกครั้ง ↻</button>
+    </div>
+  </section>
+
+  <p class="footer">โรงเรียนบางบ่อวิทยาคม • แผนการเรียนเตรียมวิศวกรรมศาสตร์ • เรียนรู้จากหลักฐาน คิดด้วยตนเอง และใช้ AI อย่างรับผิดชอบ</p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const PADLET_URL = "https://padlet.com/admin3787/5-4-2569-s0254pd93rqvcyem5k8d";
+const TEST_STORAGE_KEY = "deepMiniChallenge_M5-4_TEST_2569_v1";
+const groupHints = {
+  "1":"คำถามชวนคิด: แผงโซลาร์รับแสงในมุมต่าง ๆ ได้ดีเพียงใด และจะทดสอบการติดตามแสงอย่างไร?",
+  "2":"คำถามชวนคิด: การลอยตัว การบังคับทิศทาง และการเก็บขยะ ทำงานได้จริงและปลอดภัยหรือไม่?",
+  "3":"คำถามชวนคิด: จะตรวจสอบอุณหภูมิ ระยะเวลา และความปลอดภัยของต้นแบบได้อย่างไร?",
+  "4":"คำถามชวนคิด: ผู้ใช้เข้าใจแนวคิดและใช้งานเว็บไซต์ได้ง่ายหรือไม่ มีหลักฐานอะไรยืนยัน?",
+  "5":"คำถามชวนคิด: จะทดสอบความเข้าใจง่ายและประโยชน์ของต้นแบบกับผู้ใช้ได้อย่างไร?",
+  "6":"คำถามชวนคิด: ค่าความเป็นกรด–ด่างและความชื้นเชื่อถือได้แค่ไหนเมื่อเปลี่ยนชนิดดิน?",
+  "7":"คำถามชวนคิด: ระบบชาร์จพลังงานแสงอาทิตย์และฟังก์ชันที่เพิ่มเข้ามาทำงานได้ตามเป้าหมายหรือยัง?",
+  "8":"คำถามชวนคิด: ฟังก์ชันใดทำให้ผู้ใช้ใช้งานได้จริงและเห็นประโยชน์ของนวัตกรรมชัดขึ้น?",
+  "9":"คำถามชวนคิด: การแจ้งเตือนตารางเรียนและสิ่งที่ต้องเตรียมครบถ้วน ถูกต้อง และทันเวลาหรือไม่?",
+  "10":"คำถามชวนคิด: ข้อมูลจากระบบตรวจวัดหรือการแจ้งเตือนมีความน่าเชื่อถือเพียงใด?",
+  "11":"คำถามชวนคิด: AI ตรวจจับภาษามือได้แม่นยำและทันเวลาในผู้ใช้ที่มีความแตกต่างกันหรือไม่?",
+  "12":"คำถามชวนคิด: สามารถเปลี่ยนไส้ปากกาได้หรือไม่ ต้นทุนและความคุ้มค่าเป็นอย่างไร?",
+  "13":"คำถามชวนคิด: ข้อมูลและแบบประเมินมีหลักฐานรองรับ และสื่อสารอย่างระมัดระวังหรือไม่?",
+  "14":"คำถามชวนคิด: พลังงานแสงอาทิตย์เพียงพอ และกับดักทำงานได้อย่างปลอดภัยหรือไม่?",
+  "15":"คำถามชวนคิด: วัสดุและรูปแบบที่เลือกตอบโจทย์การใช้งานและลดของเสียได้จริงหรือไม่?"
+};
+const $ = id => document.getElementById(id);
+let currentStep = 0;
+let isTestMode = false;
+let selectedPhoto = null;
+let photoObjectUrl = null;
+let finalSummary = "";
+
+$("group").addEventListener("change", () => {
+  const hint = groupHints[$("group").value];
+  $("groupHint").textContent = hint ? "💡 " + hint : "";
+  $("groupHint").style.display = hint ? "block" : "none";
+});
+$("number").addEventListener("input", () => {
+  const test = $("number").value.trim() === "44";
+  $("modeNotice").className = test ? "notice test" : "notice";
+  $("modeNotice").textContent = test
+    ? "🧪 เลขที่ 44: ระบบจะเข้าสู่ TEACHER TEST MODE โดยอัตโนมัติ ผลทดลองติดป้าย TEST และแยกจากผลงานนักเรียนจริง"
+    : "🧡 กิจกรรมนี้ไม่ใช่การแข่งขัน ไม่มีคำตอบตายตัว เลือกพัฒนาจากสิ่งที่กลุ่มกำลังทำอยู่ได้เลย";
+});
+function startGame(){
+  const form = $("profileForm");
+  const requiredFields = [...form.querySelectorAll("[required]")];
+  const firstMissing = requiredFields.find(field => !String(field.value || "").trim());
+
+  if (firstMissing) {
+    firstMissing.reportValidity();
+    firstMissing.focus();
+    showToast("กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบ และเลือกกลุ่มโครงงานก่อนเริ่ม");
+    return;
+  }
+
+  const numberValue = Number($("number").value);
+  if (!Number.isInteger(numberValue) || numberValue < 1 || numberValue > 44) {
+    $("number").setCustomValidity("กรุณากรอกเลขที่ 1–44 (เลขที่ 44 สำหรับครูทดลอง)");
+    $("number").reportValidity();
+    $("number").focus();
+    showToast("เลขที่ต้องอยู่ระหว่าง 1–44");
+    return;
+  }
+  $("number").setCustomValidity("");
+
+  if (!$("group").value) {
+    $("group").reportValidity();
+    $("group").focus();
+    showToast("กรุณาเลือกกลุ่มโครงงานของตนเอง");
+    return;
+  }
+
+  isTestMode = $("number").value.trim() === "44";
+  $("profilePanel").classList.add("hidden");
+  $("gamePanel").classList.remove("hidden");
+  $("resultPanel").classList.remove("active");
+  $("modeNotice").className = isTestMode ? "notice test" : "notice";
+  goStep(0);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("startBtn").addEventListener("click", startGame);
+$("profileForm").addEventListener("submit", e => {
+  e.preventDefault();
+  startGame();
+});
+document.querySelectorAll(".next").forEach(btn => btn.addEventListener("click", () => {
+  if (!validateStep(currentStep)) return;
+  if (currentStep === 2) preparePresentation();
+  goStep(Math.min(3,currentStep+1));
+}));
+document.querySelectorAll(".back").forEach(btn => btn.addEventListener("click", () => goStep(Math.max(0,currentStep-1))));
+document.querySelectorAll(".stepnav button").forEach(btn => btn.addEventListener("click", () => {
+  const target = Number(btn.dataset.goto);
+  if (target <= currentStep) goStep(target);
+  else if (target === currentStep+1 && validateStep(currentStep)) {
+    if (currentStep === 2) preparePresentation();
+    goStep(target);
+  }
+}));
+function validateStep(index){
+  const page = $("step"+index);
+  const photoField = $("photoInput");
+  if (index === 3) {
+    photoField.setCustomValidity(
+      photoField.files && photoField.files.length
+        ? ""
+        : "กรุณาแนบภาพหลักฐานการเรียนรู้ 1 ภาพก่อนสรุปภารกิจ"
+    );
+  }
+  const fields = [...page.querySelectorAll("[required]")];
+  for (const field of fields) {
+    if (!field.checkValidity()) {
+      field.reportValidity();
+      field.focus();
+      if (field.id === "photoInput") {
+        showToast("ภารกิจนี้ต้องแนบภาพหลักฐาน 1 ภาพ");
+      }
+      return false;
+    }
+  }
+  return true;
+}
+function goStep(index){
+  currentStep = index;
+  document.querySelectorAll(".step-page").forEach((p,i)=>p.classList.toggle("active",i===index));
+  document.querySelectorAll(".stepnav button").forEach((b,i)=>{
+    b.classList.toggle("active",i===index);
+    b.classList.toggle("done",i<index);
+  });
+  $("progressFill").style.width = ((index+1)*25)+"%";
+  const labels = ["Discover","Engage","Engineer","Present & Reflect"];
+  $("progressLabel").textContent = `ภารกิจ ${index+1} จาก 4 • ${labels[index]}`;
+  window.scrollTo({top:$("gamePanel").offsetTop-12,behavior:"smooth"});
+}
+function getProfile(){
+  const groupSelect = $("group");
+  return {
+    firstName:$("firstName").value.trim(),
+    lastName:$("lastName").value.trim(),
+    nickname:$("nickname").value.trim(),
+    number:$("number").value.trim(),
+    className:"ม.5/4",
+    groupNumber:$("group").value,
+    groupName:groupSelect.options[groupSelect.selectedIndex]?.textContent || ""
+  };
+}
+function getAnswers(){
+  return {
+    evidenceType:$("evidenceType").value.trim(),
+    evidence:$("evidence").value.trim(),
+    beneficiary:$("beneficiary").value.trim(),
+    whyImportant:$("whyImportant").value.trim(),
+    knownUnknown:$("knownUnknown").value.trim(),
+    nextAction:$("nextAction").value.trim(),
+    plan:$("plan").value.trim(),
+    success:$("success").value.trim(),
+    presentation:$("presentation").value.trim(),
+    reflection:$("reflection").value.trim()
+  };
+}
+function preparePresentation(){
+  const p=getProfile(), a=getAnswers();
+  if (!$("presentation").value.trim()) {
+    $("presentation").value =
+      `โครงงานของกลุ่ม ${p.groupNumber} ${p.groupName.replace(/^กลุ่ม\s*\d+\s*[—-]\s*/,"")} พบประเด็นว่า ${a.evidence} `+
+      `เรื่องนี้สำคัญเพราะ ${a.whyImportant} ขั้นต่อไปเราจะ${a.nextAction} โดย ${a.plan} `+
+      `และจะตรวจสอบความสำเร็จจาก ${a.success}`;
+  }
+}
+function buildPrompt(){
+  const p=getProfile(),a=getAnswers();
+  return `คุณคือ AI Thought Partner สำหรับนักเรียนมัธยมปลาย ทำหน้าที่ช่วยตั้งคำถาม ไม่ทำงานแทนนักเรียน\n\n`+
+  `บริบท: รายวิชาโครงงานและนวัตกรรม ม.5/4 กลุ่ม ${p.groupNumber} ${p.groupName}\n`+
+  `หลักฐาน/ข้อเสนอแนะ: ${a.evidence}\n`+
+  `ผู้ได้รับผล: ${a.beneficiary}\nเหตุผลที่สำคัญ: ${a.whyImportant}\n`+
+  `สิ่งที่รู้และยังไม่รู้: ${a.knownUnknown}\n`+
+  `แนวทางที่นักเรียนคิดไว้: ${a.nextAction} — ${a.plan}\n`+
+  `เกณฑ์ดูความสำเร็จ: ${a.success}\n\n`+
+  `โปรดช่วย: 1) ตั้งคำถามชวนคิด 3 ข้อ 2) เสนอทางเลือกในการทดสอบ 2 วิธี 3) ชี้ข้อมูลหรือความเสี่ยงที่ควรตรวจสอบ 4) อย่าเขียนคำตอบส่งครูแทนนักเรียน และอย่าสรุปเกินหลักฐาน\n`+
+  `ให้นักเรียนเป็นผู้ตัดสินใจและเขียนคำตอบสุดท้ายด้วยภาษาของตนเอง`;
+}
+$("aiPromptBtn").addEventListener("click", async () => {
+  const text = buildPrompt();
+  const ok = await copyText(text,false);
+  $("aiPromptStatus").textContent = ok
+    ? "คัดลอกแล้ว! นำ Prompt ไปถาม AI ที่ใช้งาน แล้วตรวจคำตอบกับหลักฐานของกลุ่ม"
+    : "คัดลอกไม่สำเร็จ ลองเลือกข้อความจากช่องสำรองที่แสดง";
+  if (!ok) showToast("ไม่สามารถคัดลอกอัตโนมัติได้");
+});
+function preparePresentationIfEmpty(){preparePresentation();}
+$("photoInput").addEventListener("change", e => {
+  const file=e.target.files && e.target.files[0];
+  $("photoInput").setCustomValidity(file ? "" : "กรุณาแนบภาพหลักฐานการเรียนรู้ 1 ภาพ");
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {showToast("กรุณาเลือกไฟล์ภาพ");return;}
+  selectedPhoto=file;
+  if (photoObjectUrl) URL.revokeObjectURL(photoObjectUrl);
+  photoObjectUrl=URL.createObjectURL(file);
+  $("photoPreview").src=photoObjectUrl;
+  $("photoPreview").style.display="block";
+});
+$("finishBtn").addEventListener("click", () => {
+  if (!validateStep(3)) return;
+  const p=getProfile(), a=getAnswers();
+  finalSummary = makeSummaryText(p,a,isTestMode);
+  renderSummary(p,a);
+  $("gamePanel").classList.add("hidden");
+  $("resultPanel").classList.add("active");
+  $("resultBadge").className = isTestMode ? "test-badge" : "real-badge";
+  $("resultBadge").textContent = isTestMode ? "🧪 TEST" : "✓ STUDENT WORK";
+  $("resultLead").textContent = isTestMode
+    ? "ครูสามารถทดลองภารกิจและบันทึกผลได้โดยไม่ปะปนกับผลงานนักเรียนจริง"
+    : "เก่งมาก! เหลือเพียงนำบัตรผลงานและข้อความไปส่งใน Padlet ของกลุ่ม";
+  $("studentSubmit").classList.toggle("hidden",isTestMode);
+  $("teacherTest").classList.toggle("hidden",!isTestMode);
+  updateTestCount();
+  window.scrollTo({top:$("resultPanel").offsetTop-12,behavior:"smooth"});
+});
+function makeSummaryText(p,a,test){
+  return `${test ? "🧪 [TEST – TEACHER TEST MODE]" : "DEEP MINI CHALLENGE"}\n`+
+    `วันที่ 29–30 ธันวาคม 2569 | โครงงานและนวัตกรรม ม.5/4\n`+
+    `ชื่อ–สกุล: ${p.firstName} ${p.lastName} (${p.nickname}) | เลขที่ ${p.number}\n`+
+    `${p.groupName}\n\n`+
+    `DISCOVER – หลักฐานที่พบ (${a.evidenceType}):\n${a.evidence}\n\n`+
+    `ENGAGE – ผู้ได้รับผล: ${a.beneficiary}\nเหตุผลที่สำคัญ: ${a.whyImportant}\nสิ่งที่รู้/ยังไม่รู้: ${a.knownUnknown}\n\n`+
+    `ENGINEER – แนวทาง: ${a.nextAction}\nแผนพัฒนา: ${a.plan}\nเกณฑ์ความสำเร็จ: ${a.success}\n\n`+
+    `PRESENT & REFLECT – บทนำเสนอ:\n${a.presentation}\n\nสิ่งที่ได้เรียนรู้: ${a.reflection}`;
+}
+function addSummaryLine(label,value){
+  const wrap=document.createElement("div");wrap.className="summary-line";
+  const strong=document.createElement("strong");strong.textContent=label;
+  const span=document.createElement("span");span.textContent=value || "—";
+  wrap.append(strong,span);$("summaryDetails").appendChild(wrap);
+}
+function renderSummary(p,a){
+  $("summaryDetails").innerHTML="";
+  $("summaryModeBadge").classList.toggle("hidden",!isTestMode);
+  addSummaryLine("ผู้ทำภารกิจ",`${p.firstName} ${p.lastName} (${p.nickname}) • ${p.className} • เลขที่ ${p.number}`);
+  addSummaryLine("กลุ่มโครงงาน",p.groupName);
+  addSummaryLine("DISCOVER • หลักฐานที่พบ",`${a.evidenceType}: ${a.evidence}`);
+  addSummaryLine("ENGAGE • ผู้ได้รับผลและเหตุผล",`${a.beneficiary} — ${a.whyImportant}`);
+  addSummaryLine("ENGAGE • สิ่งที่รู้และยังไม่รู้",a.knownUnknown);
+  addSummaryLine("ENGINEER • แนวทางและแผน",`${a.nextAction}: ${a.plan}`);
+  addSummaryLine("ENGINEER • เกณฑ์ความสำเร็จ",a.success);
+  addSummaryLine("PRESENT & REFLECT • บทนำเสนอ",a.presentation);
+  addSummaryLine("PRESENT & REFLECT • สิ่งที่ได้เรียนรู้",a.reflection);
+  if (isTestMode) addSummaryLine("สถานะข้อมูล","TEST — แยกจากผลงานนักเรียนจริง");
+}
+async function copyText(text,notify=true){
+  try{
+    if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(text);}
+    else{
+      const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.focus();ta.select();
+      const ok=document.execCommand("copy");ta.remove();if(!ok)throw new Error("copy failed");
+    }
+    if(notify)showToast("คัดลอกคำตอบแล้ว");
+    return true;
+  }catch(e){return false;}
+}
+$("copyBtn").addEventListener("click",()=>copyText(finalSummary));
+$("openPadletBtn").addEventListener("click",()=>{
+  window.open(PADLET_URL,"_blank","noopener,noreferrer");
+  showToast("เปิด Padlet แล้ว อย่าลืมเลือกชั้นวางของกลุ่มตนเอง");
+});
+function showToast(message){
+  const t=$("toast");t.textContent=message;t.classList.add("show");
+  clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2600);
+}
+function getTestRecords(){
+  try{return JSON.parse(localStorage.getItem(TEST_STORAGE_KEY)||"[]");}
+  catch(e){return [];}
+}
+function updateTestCount(){$("testCount").textContent=getTestRecords().length;}
+$("saveTestBtn").addEventListener("click",()=>{
+  const p=getProfile(),a=getAnswers();
+  const records=getTestRecords();
+  records.push({mode:"TEST",savedAt:new Date().toISOString(),profile:p,answers:a});
+  try{
+    localStorage.setItem(TEST_STORAGE_KEY,JSON.stringify(records));
+    updateTestCount();
+    showToast("บันทึกผลทดลอง TEST แยกเรียบร้อย");
+  }catch(e){
+    showToast("พื้นที่จัดเก็บของเบราว์เซอร์เต็ม กรุณาดาวน์โหลดข้อมูลทดลองก่อน");
+  }
+});
+$("exportTestBtn").addEventListener("click",()=>{
+  const records=getTestRecords();
+  const blob=new Blob([JSON.stringify({mode:"TEACHER TEST MODE",exportedAt:new Date().toISOString(),records},null,2)],{type:"application/json;charset=utf-8"});
+  downloadBlob(blob,"DEEP_Mini_Challenge_TEST_M5-4.json");
+});
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+$("downloadBtn").addEventListener("click",downloadCard);
+function roundRect(ctx,x,y,w,h,r,fill,stroke){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+}
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight,maxLines=3){
+  const words = (typeof Intl!=="undefined" && Intl.Segmenter)
+    ? [...new Intl.Segmenter("th",{granularity:"word"}).segment(String(text))].map(s=>s.segment)
+    : String(text).split("");
+  let line="",lines=0;
+  for(const word of words){
+    const test=line+word;
+    if(ctx.measureText(test).width>maxWidth && line){
+      ctx.fillText(line.trim(),x,y);y+=lineHeight;lines++;line=word;
+      if(lines>=maxLines){ctx.fillText("…",x+Math.min(ctx.measureText(line).width,maxWidth-22),y);return y+lineHeight;}
+    }else line=test;
+  }
+  if(line){ctx.fillText(line.trim(),x,y);y+=lineHeight;}
+  return y;
+}
+function drawCover(ctx,img,x,y,w,h){
+  const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale;
+  const sx=(img.width-sw)/2,sy=(img.height-sh)/2;
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);ctx.restore();
+}
+async function downloadCard(){
+  const p=getProfile(),a=getAnswers();
+  const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
+  const ctx=canvas.getContext("2d");
+  const bg=ctx.createLinearGradient(0,0,1080,1350);
+  bg.addColorStop(0,"#fff7ed");bg.addColorStop(1,"#eff5ff");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+  roundRect(ctx,34,34,1012,1282,38,"#ffffff","#e5ebf3");
+
+  // Branded graphic header inspired by the game's orange-blue hero design.
+  const banner=ctx.createLinearGradient(70,55,1010,305);
+  banner.addColorStop(0,"#fff0dc");banner.addColorStop(.52,"#fff9f1");banner.addColorStop(1,"#edf4ff");
+  roundRect(ctx,62,58,956,248,30,banner,"#f1e5d7");
+
+  ctx.save();
+  ctx.globalAlpha=.58;
+  ctx.fillStyle="#ffd49e";ctx.beginPath();ctx.arc(930,150,116,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#cfe0ff";ctx.beginPath();ctx.arc(1000,85,62,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#ffe4bf";ctx.beginPath();ctx.arc(800,280,46,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+
+  // Lightbulb + orbit illustration.
+  ctx.save();
+  ctx.strokeStyle="#e38a37";ctx.lineWidth=7;ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.beginPath();ctx.arc(895,166,43,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(866,190);ctx.lineTo(875,211);ctx.lineTo(915,211);ctx.lineTo(924,190);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(878,220);ctx.lineTo(912,220);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(883,230);ctx.lineTo(907,230);ctx.stroke();
+  ctx.strokeStyle="#f0ad50";ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(895,105);ctx.lineTo(895,87);ctx.moveTo(842,127);ctx.lineTo(828,116);
+  ctx.moveTo(948,127);ctx.lineTo(962,116);ctx.moveTo(830,169);ctx.lineTo(812,169);
+  ctx.moveTo(960,169);ctx.lineTo(978,169);ctx.stroke();
+  ctx.strokeStyle="#4e82d9";ctx.lineWidth=4;
+  ctx.beginPath();ctx.ellipse(895,166,76,58,-.45,Math.PI*1.08,Math.PI*1.88);ctx.stroke();
+  ctx.fillStyle="#4e82d9";ctx.beginPath();ctx.arc(832,137,6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#f28b36";ctx.beginPath();ctx.arc(950,204,6,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+
+  ctx.fillStyle="#9a5a20";ctx.font="bold 23px Tahoma, sans-serif";
+  ctx.fillText("PRE-ENGINEERING • BANGBO WITTAYAKHOM",92,105);
+  ctx.fillStyle="#24324a";ctx.font="bold 53px Tahoma, sans-serif";
+  ctx.fillText("DEEP MINI",92,170);
+  ctx.fillStyle="#e47a24";ctx.fillText("CHALLENGE",92,226);
+  ctx.fillStyle="#52637c";ctx.font="bold 21px Tahoma, sans-serif";
+  ctx.fillText("29–30 ธันวาคม 2569  |  โครงงานและนวัตกรรม ม.5/4",94,260);
+
+  // Four DEEP stages as a small visual pathway.
+  const stages=[
+    {x:112,t:"D",label:"DISCOVER",c:"#e88b3e"},
+    {x:300,t:"E",label:"ENGAGE",c:"#4e82d9"},
+    {x:470,t:"E",label:"ENGINEER",c:"#8a6bd6"},
+    {x:660,t:"P",label:"PRESENT & REFLECT",c:"#26a69a"}
+  ];
+  ctx.strokeStyle="#d9dfeb";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(112,284);ctx.lineTo(660,284);ctx.stroke();
+  stages.forEach(s=>{
+    ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,284,16,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#42516a";ctx.font="bold 15px Tahoma, sans-serif";ctx.fillText(s.t,s.x-5,290);
+    ctx.fillStyle="#62718a";ctx.font="bold 14px Tahoma, sans-serif";ctx.fillText(s.label,s.x+24,290);
+  });
+
+  if(isTestMode){
+    roundRect(ctx,838,75,142,48,16,"#ffe8ec");
+    ctx.fillStyle="#a6324e";ctx.font="bold 25px Tahoma, sans-serif";ctx.fillText("TEST",878,108);
+  }
+
+  ctx.fillStyle="#33445e";ctx.font="bold 29px Tahoma, sans-serif";
+  ctx.fillText(`${p.firstName} ${p.lastName} (${p.nickname})`,80,365);
+  ctx.font="23px Tahoma, sans-serif";ctx.fillStyle="#64748b";
+  ctx.fillText(`${p.className} • เลขที่ ${p.number} • ${p.groupName}`,80,408);
+  ctx.strokeStyle="#e7edf5";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(78,440);ctx.lineTo(1000,440);ctx.stroke();
+
+  let y=485;
+  const section=(label,value,color)=>{
+    ctx.fillStyle=color;ctx.font="bold 25px Tahoma, sans-serif";ctx.fillText(label,80,y);y+=38;
+    ctx.fillStyle="#34445d";ctx.font="23px Tahoma, sans-serif";
+    y=wrapCanvasText(ctx,value,80,y,900,33,2)+14;
+  };
+  section("01  DISCOVER • หลักฐานที่พบ",`${a.evidenceType}: ${a.evidence}`,"#d87828");
+  section("02  ENGAGE • ทำไมจึงสำคัญ",`${a.beneficiary}: ${a.whyImportant}`,"#4e82d9");
+  section("03  ENGINEER • ก้าวต่อไป",`${a.nextAction}: ${a.plan} เกณฑ์ความสำเร็จ: ${a.success}`,"#8067c9");
+  section("04  PRESENT & REFLECT • สิ่งที่ได้เรียนรู้",`${a.reflection}`,"#258d70");
+
+  const photoY=Math.min(Math.max(y+8,1010),1080);
+  roundRect(ctx,78,photoY,924,185,22,"#f7f9fc","#dfe7f1");
+  if(selectedPhoto){
+    try{
+      const img=new Image();
+      img.src=photoObjectUrl;
+      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
+      drawCover(ctx,img,90,photoY+12,900,160);
+    }catch(e){
+      ctx.fillStyle="#a23e58";ctx.font="bold 22px Tahoma, sans-serif";
+      ctx.fillText("ไม่สามารถแสดงภาพได้ กรุณาเลือกภาพใหม่",110,photoY+100);
+    }
+  }else{
+    // This should not occur because the photo is now mandatory.
+    ctx.fillStyle="#a23e58";ctx.font="bold 22px Tahoma, sans-serif";
+    ctx.fillText("ไม่พบภาพหลักฐาน กรุณากลับไปแนบภาพก่อนส่ง",110,photoY+100);
+  }
+  ctx.fillStyle="#8a96a8";ctx.font="18px Tahoma, sans-serif";
+  ctx.fillText(isTestMode?"TEACHER TEST MODE • ข้อมูลทดลอง":"เรียนรู้จากหลักฐาน • คิดด้วยตนเอง • ใช้ AI อย่างรับผิดชอบ",80,1270);
+  canvas.toBlob(blob=>{
+    if(blob)downloadBlob(blob,isTestMode?"DEEP_Mini_Challenge_TEST.png":"DEEP_Mini_Challenge_M5-4.png");
+    else showToast("สร้างบัตรผลงานไม่สำเร็จ ลองอีกครั้ง");
+  },"image/png");
+}
+$("restartBtn").addEventListener("click",()=>{
+  $("profileForm").reset();
+  ["evidenceType","evidence","beneficiary","whyImportant","knownUnknown","nextAction","plan","success","presentation","reflection"].forEach(id=>$(id).value="");
+  $("groupHint").style.display="none";
+  $("photoInput").value="";
+  $("photoPreview").src="";
+  $("photoPreview").style.display="none";
+  selectedPhoto=null;
+  if(photoObjectUrl){URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=null;}
+  $("resultPanel").classList.remove("active");
+  $("gamePanel").classList.add("hidden");
+  $("profilePanel").classList.remove("hidden");
+  $("number").dispatchEvent(new Event("input"));
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
